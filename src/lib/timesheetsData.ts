@@ -9,13 +9,12 @@ export type DayEntry = {
 };
 
 export type WeekTimesheet = {
-  weekId: number;   // 🔥 now numeric
+  weekId: number;  
   range: string;
   days: DayEntry[];
 };
 
 export const timesheets: WeekTimesheet[] = [
-  // ===================== DEC 2025 =====================
 
   {
     weekId: 1,

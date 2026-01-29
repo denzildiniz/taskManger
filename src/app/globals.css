@@ -18,6 +18,7 @@
   --color-baseGrey: #E5E7EB;
   --color-bodyText: #4A5565;
   --color-brand: #1447E6;
+  --color-faintBlue: #E1EFFE;
 
   /* Surfaces */
   --color-form-bg: #ffffff;
@@ -69,4 +70,29 @@ body {
  .custom-cal {
   left: -20px;
 }
+}
+
+@media screen and (max-height: 650px) {
+  .customModalBody{
+    max-height: 400px;
+    overflow-y: auto;
+  }
+}
+
+@media screen and (max-height: 600px) {
+  .customModalBody{
+    max-height: 200px;
+    overflow-y: auto;
+  }
+}
+
+/* Remove number input arrows */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield; /* Firefox */
 }
