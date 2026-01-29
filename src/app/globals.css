@@ -55,3 +55,18 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+@media (max-width: 500px) {
+ .rdrCalendarWrapper {
+  width: 280px;
+}
+.rdrMonths .rdrMonth{
+  width: 280px;
+}
+}
+
+@media (max-width: 400px) {
+ .custom-cal {
+  left: -20px;
+}
+}

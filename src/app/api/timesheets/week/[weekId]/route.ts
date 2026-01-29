@@ -4,8 +4,9 @@ import { calculateTotalHours, getStatus } from "@/lib/timesheetUtils";
 
 export async function GET(
   request: Request,
-  { params }: { params: { weekId: string } }
+  props: { params: Promise<{ weekId: string }> }
 ) {
+  const params = await props.params;
   const weekId = Number(params.weekId); // 🔥 convert to number
 
   const week = timesheets.find(w => w.weekId === weekId);
