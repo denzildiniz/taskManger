@@ -1,5 +1,22 @@
 # TickTock - Modern Timesheet Management
 
+## Default Login
+
+For testing purposes, you can use the following credentials:
+
+- **Email**: `john@doe.com`
+- **Password**: `123456`
+
+## Vercel Url
+
+- [URL](https://task-manger-sandy.vercel.app/timesheets)
+
+## Loom URL
+
+- [URL](https://www.loom.com/share/14907329a7a14fafb9cfb31211bc8313)
+
+## Time spent less then 48 hrs,
+
 Welcome to **TickTock**, a streamlined and professional timesheet application designed to make tracking work hours and tasks effortless. Built with modern web technologies, it offers a secure and responsive experience for managing your weekly productivity.
 
 ## 🚀 Key Features
@@ -32,7 +49,7 @@ Ensure you have **Node.js** (v18 or higher) installed.
 1.  **Clone the repository**
 
     ```bash
-    git clone https://github.com/your-username/timesheet-app.git
+    git clone https://github.com/denzildiniz/taskManger.git
     cd timesheet-app
     ```
 
@@ -62,10 +79,3 @@ src/
 ├── types/            # TypeScript type definitions
 └── middleware.ts     # Route protection logic
 ```
-
-## 🔒 Default Login
-
-For testing purposes, you can use the following credentials:
-
-- **Email**: `admin@test.com`
-- **Password**: `123456`
