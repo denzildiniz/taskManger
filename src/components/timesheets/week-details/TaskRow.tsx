@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { MoreHorizontal } from "lucide-react";
-import { Task } from "@/types"; // Or types
+import { Task } from "@/types";
+import Badge from "@/components/ui/Badge";
 
 interface TaskRowProps {
   task: Task;
@@ -12,7 +13,6 @@ export default function TaskRow({ task, onEdit, onDelete }: TaskRowProps) {
   const [open, setOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  // 👉 Close when clicking outside
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (
@@ -36,12 +36,10 @@ export default function TaskRow({ task, onEdit, onDelete }: TaskRowProps) {
       <div className="flex gap-3 items-center">
         <div className="text-sm text-gray-400">{task.hours} hrs</div>
 
-        <span className="rounded-md bg-[var(--color-faintBlue)] text-xs px-[10px] py-[2px] text-[var(--color-primary-bg)]">
-          Project Name
-        </span>
+        <Badge>Project Name</Badge>
 
         <div ref={dropdownRef} className="relative">
-          <button onClick={() => setOpen((o) => !o)}>
+          <button onClick={() => setOpen((o) => !o)} className="cursor-pointer">
             <MoreHorizontal className="h-4 w-4 text-[var(--color-placeholder)] hover:text-[var(--color-title)]" />
           </button>
 
@@ -53,7 +51,7 @@ export default function TaskRow({ task, onEdit, onDelete }: TaskRowProps) {
                   setOpen(false);
                   onEdit();
                 }}
-                className="w-full px-3 py-2 font-normal leading-[150%] text-sm text-gray-700 text-left hover:bg-muted"
+                className="w-full px-3 py-2 cursor-pointer hover:text-gray-500 font-normal leading-[150%] text-sm text-gray-700 text-left"
               >
                 Edit
               </button>
@@ -63,7 +61,7 @@ export default function TaskRow({ task, onEdit, onDelete }: TaskRowProps) {
                   setOpen(false);
                   onDelete();
                 }}
-                className="w-full px-3 py-2 text-sm font-normal leading-[150%] text-left text-red-600 hover:bg-muted"
+                className="w-full px-3 py-2 text-sm cursor-pointer font-normal leading-[150%] text-left text-red-600 hover:text-red-500"
               >
                 Delete
               </button>

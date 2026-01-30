@@ -1,12 +1,12 @@
 import { useState, useEffect } from "react";
 import { WeekDetails as Week, Task, TaskFormState, TaskFormErrors, EditingTaskState } from "@/types";
 import { generateWeekDays } from "@/lib/timesheetUtils";
-import { useToast } from "@/components/providers/ToastProvider";
+import { useFetch } from "./useFetch";
 
 export function useWeekDetails(weekId: string) {
   const [week, setWeek] = useState<Week | null>(null);
-  const [loading, setLoading] = useState(true);
-  const { showToast } = useToast();
+  const { loading, request } = useFetch();
+
 
   const [showModal, setShowModal] = useState(false);
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
@@ -22,25 +22,17 @@ export function useWeekDetails(weekId: string) {
   const [errors, setErrors] = useState<TaskFormErrors>({});
 
   const fetchWeek = async () => {
-    try {
-      setLoading(true);
-      const res = await fetch(`/api/timesheets/week/${weekId}`);
-      if (!res.ok) {
-        setWeek(null);
-        return;
-      }
-      const data = await res.json();
-      if (!data.days || data.days.length === 0) {
-        data.days = generateWeekDays(data.range);
-      }
+    const data = await request<Week>(`/api/timesheets/week/${weekId}`, {
+        errorMessage: "Failed to fetch week details"
+    });
 
-      setWeek(data);
-    } catch (err) {
-      console.error(err);
-      setWeek(null);
-      showToast("Failed to fetch week details", "error");
-    } finally {
-      setLoading(false);
+    if (data) {
+        if (!data.days || data.days.length === 0) {
+            data.days = generateWeekDays(data.range);
+        }
+        setWeek(data);
+    } else {
+        setWeek(null);
     }
   };
 
@@ -49,23 +41,19 @@ export function useWeekDetails(weekId: string) {
   }, [weekId]);
 
   const addTask = async (date: string) => {
-    try {
-      const res = await fetch(`/api/timesheets/week/${weekId}`, {
+    const res = await request(`/api/timesheets/week/${weekId}`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          date,
-          name: form.description,
-          hours: form.hours,
-        }),
-      });
+        data: {
+            date,
+            name: form.description,
+            hours: form.hours,
+        },
+        successMessage: "Task added successfully",
+        errorMessage: "Failed to add task"
+    });
 
-      if (!res.ok) throw new Error("Failed to add task");
-
-      showToast("Task added successfully", "success");
-      fetchWeek();
-    } catch (error) {
-      showToast("Failed to add task", "error");
+    if (res) {
+        fetchWeek();
     }
   };
 
@@ -75,44 +63,36 @@ export function useWeekDetails(weekId: string) {
     name: string,
     hours: number
   ) => {
-    try {
-      const res = await fetch(`/api/timesheets/week/${weekId}`, {
+    const res = await request(`/api/timesheets/week/${weekId}`, {
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          date,
-          taskIndex: index,
-          name,
-          hours,
-        }),
-      });
+        data: {
+            date,
+            taskIndex: index,
+            name,
+            hours,
+        },
+        successMessage: "Task updated successfully",
+        errorMessage: "Failed to update task"
+    });
 
-      if (!res.ok) throw new Error("Failed to update task");
-
-      showToast("Task updated successfully", "success");
-      fetchWeek();
-    } catch (error) {
-      showToast("Failed to update task", "error");
+    if (res) {
+        fetchWeek();
     }
   };
 
   const deleteTask = async (date: string, index: number) => {
-    try {
-      const res = await fetch(`/api/timesheets/week/${weekId}`, {
+    const res = await request(`/api/timesheets/week/${weekId}`, {
         method: "DELETE",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          date,
-          taskIndex: index,
-        }),
-      });
+        data: {
+            date,
+            taskIndex: index,
+        },
+        successMessage: "Task deleted successfully",
+        errorMessage: "Failed to delete task"
+    });
 
-      if (!res.ok) throw new Error("Failed to delete task");
-
-      showToast("Task deleted successfully", "success");
-      fetchWeek();
-    } catch (error) {
-      showToast("Failed to delete task", "error");
+    if (res) {
+        fetchWeek();
     }
   };
 

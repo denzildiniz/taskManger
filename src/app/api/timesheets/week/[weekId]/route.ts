@@ -3,15 +3,14 @@ import { timesheets } from "@/lib/timesheetsData";
 import { calculateTotalHours, getStatus } from "@/lib/timesheetUtils";
 
 // ===================== GET WEEK DETAILS =====================
-// ===================== GET WEEK DETAILS =====================
 export async function GET(
   request: Request,
-  props: { params: Promise<{ weekId: string }> }
+  props: { params: Promise<{ weekId: string }> },
 ) {
   const params = await props.params;
   const weekId = Number(params.weekId);
 
-  const week = timesheets.find(w => w.weekId === weekId);
+  const week = timesheets.find((w) => w.weekId === weekId);
 
   if (!week) {
     return NextResponse.json({ message: "Week not found" }, { status: 404 });
@@ -20,25 +19,25 @@ export async function GET(
   return NextResponse.json({
     ...week,
     totalHours: calculateTotalHours(week),
-    status: getStatus(calculateTotalHours(week))
+    status: getStatus(calculateTotalHours(week)),
   });
 }
 
 // ===================== CREATE TASK =====================
 export async function POST(
   request: Request,
-  props: { params: Promise<{ weekId: string }> }
+  props: { params: Promise<{ weekId: string }> },
 ) {
   const params = await props.params;
   const weekId = Number(params.weekId);
   const { date, name, hours } = await request.json();
 
-  const week = timesheets.find(w => w.weekId === weekId);
+  const week = timesheets.find((w) => w.weekId === weekId);
   if (!week) {
     return NextResponse.json({ message: "Week not found" }, { status: 404 });
   }
 
-  let day = week.days.find(d => d.date === date);
+  let day = week.days.find((d) => d.date === date);
 
   if (!day) {
     day = { date, tasks: [] };
@@ -53,16 +52,17 @@ export async function POST(
 // ===================== UPDATE TASK =====================
 export async function PUT(
   request: Request,
-  props: { params: Promise<{ weekId: string }> }
+  props: { params: Promise<{ weekId: string }> },
 ) {
   const params = await props.params;
   const weekId = Number(params.weekId);
   const { date, taskIndex, name, hours } = await request.json();
 
-  const week = timesheets.find(w => w.weekId === weekId);
-  if (!week) return NextResponse.json({ message: "Week not found" }, { status: 404 });
+  const week = timesheets.find((w) => w.weekId === weekId);
+  if (!week)
+    return NextResponse.json({ message: "Week not found" }, { status: 404 });
 
-  const day = week.days.find(d => d.date === date);
+  const day = week.days.find((d) => d.date === date);
   if (!day || !day.tasks[taskIndex]) {
     return NextResponse.json({ message: "Task not found" }, { status: 404 });
   }
@@ -75,16 +75,17 @@ export async function PUT(
 // ===================== DELETE TASK =====================
 export async function DELETE(
   request: Request,
-  props: { params: Promise<{ weekId: string }> }
+  props: { params: Promise<{ weekId: string }> },
 ) {
   const params = await props.params;
   const weekId = Number(params.weekId);
   const { date, taskIndex } = await request.json();
 
-  const week = timesheets.find(w => w.weekId === weekId);
-  if (!week) return NextResponse.json({ message: "Week not found" }, { status: 404 });
+  const week = timesheets.find((w) => w.weekId === weekId);
+  if (!week)
+    return NextResponse.json({ message: "Week not found" }, { status: 404 });
 
-  const day = week.days.find(d => d.date === date);
+  const day = week.days.find((d) => d.date === date);
   if (!day || !day.tasks[taskIndex]) {
     return NextResponse.json({ message: "Task not found" }, { status: 404 });
   }

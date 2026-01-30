@@ -43,7 +43,7 @@ export default function WeekDetailsPage() {
           onEditTask={(date, index, task) => {
             setSelectedDate(date);
             setEditingTask({ date, index });
-            setErrors({}); // <--- Clear errors
+            setErrors({});
             setForm({
               project: "",
               type: "",
@@ -98,7 +98,7 @@ export default function WeekDetailsPage() {
                 editingTask.date,
                 editingTask.index,
                 form.description,
-                form.hours
+                form.hours,
               );
             } else {
               await addTask(selectedDate!);

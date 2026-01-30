@@ -10,19 +10,19 @@
 
   /* UI Colors */
   --color-title: #111928;
-  --color-placeholder: #6B7280;
-  --color-primary: #1A56DB;
-  --color-primary-bg: #1C64F2;
-  --color-muted:#D1D5DB;
-  --color-greenLight: #DEF7EC;
-  --color-baseGrey: #E5E7EB;
-  --color-bodyText: #4A5565;
-  --color-brand: #1447E6;
-  --color-faintBlue: #E1EFFE;
+  --color-placeholder: #6b7280;
+  --color-primary: #1a56db;
+  --color-primary-bg: #1c64f2;
+  --color-muted: #d1d5db;
+  --color-greenLight: #def7ec;
+  --color-baseGrey: #e5e7eb;
+  --color-bodyText: #4a5565;
+  --color-brand: #1447e6;
+  --color-faintBlue: #e1effe;
 
   /* Surfaces */
   --color-form-bg: #ffffff;
-  --color-page-bg: #F9FAFB; /* tailwind gray-50 equivalent */
+  --color-page-bg: #f9fafb;
 }
 
 @theme inline {
@@ -35,8 +35,6 @@
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
-
-    /* (optional dark overrides later) */
   }
 }
 
@@ -46,8 +44,6 @@ body {
   font-family: var(--font-inter), system-ui, sans-serif;
 }
 
-
-/* Hide horizontal scrollbar but keep scroll working */
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -58,35 +54,34 @@ body {
 }
 
 @media (max-width: 500px) {
- .rdrCalendarWrapper {
-  width: 280px;
-}
-.rdrMonths .rdrMonth{
-  width: 280px;
-}
+  .rdrCalendarWrapper {
+    width: 280px;
+  }
+  .rdrMonths .rdrMonth {
+    width: 280px;
+  }
 }
 
 @media (max-width: 400px) {
- .custom-cal {
-  left: -20px;
-}
+  .custom-cal {
+    left: -20px;
+  }
 }
 
 @media screen and (max-height: 650px) {
-  .customModalBody{
+  .customModalBody {
     max-height: 400px;
     overflow-y: auto;
   }
 }
 
 @media screen and (max-height: 600px) {
-  .customModalBody{
+  .customModalBody {
     max-height: 200px;
     overflow-y: auto;
   }
 }
 
-/* Remove number input arrows */
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
   -webkit-appearance: none;
@@ -94,5 +89,5 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 input[type="number"] {
-  -moz-appearance: textfield; /* Firefox */
+  -moz-appearance: textfield;
 }

@@ -1,6 +1,6 @@
 import { Plus } from "lucide-react";
 import TaskRow from "./TaskRow";
-import { DayEntry, Task } from "@/types"; // Adjust imports
+import { DayEntry, Task } from "@/types";
 
 interface DailyListProps {
   days: DayEntry[];
@@ -9,7 +9,12 @@ interface DailyListProps {
   onAddTask: (date: string) => void;
 }
 
-export default function DailyList({ days, onEditTask, onDeleteTask, onAddTask }: DailyListProps) {
+export default function DailyList({
+  days,
+  onEditTask,
+  onDeleteTask,
+  onAddTask,
+}: DailyListProps) {
   return (
     <div className="mt-8 space-y-2">
       {days.map((day) => (
@@ -41,7 +46,7 @@ export default function DailyList({ days, onEditTask, onDeleteTask, onAddTask }:
             {/* Add task */}
             <button
               onClick={() => onAddTask(day.date)}
-              className="flex w-full items-center justify-center gap-2 rounded-lg border-1 border-dashed border-[var(--color-muted)] text-[var(--color-placeholder)] py-[10px] text-base font-medium leading-[150%] transition-all duration-75 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] hover:bg-[var(--color-faintBlue)]"
+              className="flex w-full items-center cursor-pointer justify-center gap-2 rounded-lg border-1 border-dashed border-[var(--color-muted)] text-[var(--color-placeholder)] py-[10px] text-base font-medium leading-[150%] transition-all duration-75 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] hover:bg-[var(--color-faintBlue)]"
             >
               <Plus className="h-4 w-4" />
               Add new task

@@ -26,12 +26,24 @@ export async function GET(request: Request) {
     }
     // Fallback: parse from range string
     else if (week.range) {
-      const match = week.range.match(/^(\d{1,2})\s*-\s*\d{1,2}\s*([A-Za-z]+),\s*(\d{4})$/);
+      const match = week.range.match(
+        /^(\d{1,2})\s*-\s*\d{1,2}\s*([A-Za-z]+),\s*(\d{4})$/,
+      );
       if (match) {
         const [_, dayStr, monthStr, yearStr] = match;
         const monthMap: Record<string, number> = {
-          January: 0, February: 1, March: 2, April: 3, May: 4, June: 5,
-          July: 6, August: 7, September: 8, October: 9, November: 10, December: 11
+          January: 0,
+          February: 1,
+          March: 2,
+          April: 3,
+          May: 4,
+          June: 5,
+          July: 6,
+          August: 7,
+          September: 8,
+          October: 9,
+          November: 10,
+          December: 11,
         };
         const month = monthMap[monthStr.trim()];
         if (month !== undefined) {
@@ -46,7 +58,7 @@ export async function GET(request: Request) {
       range: week.range,
       totalHours,
       status: getStatus(totalHours),
-      startDate, // ← always present now
+      startDate,
     };
   });
 
@@ -54,7 +66,7 @@ export async function GET(request: Request) {
   if (from && to) {
     const fromDate = new Date(from);
     const toDate = new Date(to);
-    toDate.setHours(23, 59, 59, 999); // include full end day
+    toDate.setHours(23, 59, 59, 999);
 
     result = result.filter((item) => {
       if (!item.startDate) return false;

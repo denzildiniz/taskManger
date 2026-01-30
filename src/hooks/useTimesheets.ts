@@ -5,13 +5,14 @@ import {
     SortKey,
     TimesheetStatus
 } from "@/types";
+import { useFetch } from "./useFetch";
 
 const statusOrder: TimesheetStatus[] = ["completed", "incomplete", "missing"];
 
 export function useTimesheets() {
     const [data, setData] = useState<TimesheetItem[]>([]);
     const [pagination, setPagination] = useState<PaginationInfo | null>(null);
-    const [loading, setLoading] = useState<boolean>(false);
+    const { loading, request } = useFetch();
 
     // Filtering & Pagination
     const [page, setPage] = useState<number>(1);
@@ -25,8 +26,6 @@ export function useTimesheets() {
     const [ascending, setAscending] = useState<boolean>(true);
 
     const fetchData = useCallback(async () => {
-        setLoading(true);
-
         const params = new URLSearchParams();
         if (from && to) {
             params.append("from", from);
@@ -36,21 +35,16 @@ export function useTimesheets() {
         params.append("page", page.toString());
         params.append("limit", perPage.toString());
 
-        try {
-            const res = await fetch(`/api/timesheets?${params.toString()}`);
-            if (!res.ok) throw new Error("Network response was not ok");
-
-            const json = await res.json();
+        const json = await request<{ data: TimesheetItem[], pagination: PaginationInfo }>(`/api/timesheets?${params.toString()}`);
+        
+        if (json) {
             setData(json.data ?? []);
             setPagination(json.pagination ?? null);
-        } catch (err) {
-            console.error("Fetch error:", err);
+        } else {
             setData([]);
             setPagination(null);
-        } finally {
-            setLoading(false);
         }
-    }, [page, perPage, statusFilter, from, to]);
+    }, [page, perPage, statusFilter, from, to, request]);
 
     // Fetch on dependency change
     useEffect(() => {

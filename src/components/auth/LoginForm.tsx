@@ -2,6 +2,7 @@
 import { signIn } from "next-auth/react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Button } from "../ui/Button";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -29,7 +30,7 @@ export default function LoginPage() {
       return;
     }
 
-    router.push("/dashboard");
+    router.push("/timesheets");
   };
 
   return (
@@ -45,10 +46,11 @@ export default function LoginPage() {
             <form onSubmit={handleSubmit} className="flex flex-col gap-3">
               {/* Email */}
               <div className="flex flex-col gap-1">
-                <label className="text-sm font-medium leading-[150%] text-[var(--color-title)]">
+                <label htmlFor="email" className="text-sm font-medium leading-[150%] text-[var(--color-title)]">
                   Email
                 </label>
                 <input
+                  id="email"
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -60,10 +62,11 @@ export default function LoginPage() {
 
               {/* Password */}
               <div className="flex flex-col gap-1">
-                <label className="text-sm font-medium leading-[150%] text-[var(--color-title)]">
+                <label htmlFor="password" className="text-sm font-medium leading-[150%] text-[var(--color-title)]">
                   Password
                 </label>
                 <input
+                  id="password"
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -92,13 +95,11 @@ export default function LoginPage() {
               {error && <p className="text-sm text-red-600">{error}</p>}
 
               {/* CTA */}
-              <button
+              <Button
                 type="submit"
                 disabled={loading}
-                className="h-[44px] bg-[var(--color-primary)] text-white rounded-lg text-sm font-medium leading-[150%] hover:opacity-90 transition disabled:opacity-60"
-              >
-                {loading ? "Signing in..." : "Sign in"}
-              </button>
+                text={loading ? "Signing in..." : "Sign in"}
+              />
             </form>
           </div>
         </div>
