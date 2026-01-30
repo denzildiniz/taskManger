@@ -1,18 +1,4 @@
-export type Task = {
-  name: string;
-  hours: number;
-};
-
-export type DayEntry = {
-  date: string;
-  tasks: Task[];
-};
-
-export type WeekTimesheet = {
-  weekId: number;  
-  range: string;
-  days: DayEntry[];
-};
+import { WeekTimesheet } from "@/types";
 
 export const timesheets: WeekTimesheet[] = [
 

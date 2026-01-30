@@ -108,10 +108,11 @@ export default function LoginPage() {
           <div className="max-w-[576px] text-white px-4">
             <h2 className="text-[32px] font-semibold mb-[20px]">ticktock</h2>
             <p className="text-sm leading-relaxed opacity-90">
-              Introducing ticktock, our cutting-edge timesheet web application designed
-              to revolutionize how you manage employee work hours. With ticktock, you
-              can effortlessly track and monitor employee attendance and productivity
-              from anywhere, anytime, using any internet-connected device.
+              Introducing ticktock, our cutting-edge timesheet web application
+              designed to revolutionize how you manage employee work hours. With
+              ticktock, you can effortlessly track and monitor employee
+              attendance and productivity from anywhere, anytime, using any
+              internet-connected device.
             </p>
           </div>
         </div>

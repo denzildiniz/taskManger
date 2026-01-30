@@ -18,3 +18,44 @@ export type PaginationInfo = {
 };
 
 export type SortKey = "week" | "date" | "status";
+
+export type Task = {
+  name: string;
+  hours: number;
+};
+
+export type DayEntry = {
+  date: string;
+  tasks: Task[];
+};
+
+export type WeekTimesheet = {
+  weekId: number;
+  range: string;
+  days: DayEntry[];
+};
+
+
+export type WeekDetails = WeekTimesheet & {
+  totalHours: number;
+  status: string;
+};
+
+export interface TaskFormState {
+  project: string;
+  type: string;
+  description: string;
+  hours: number;
+}
+
+export interface TaskFormErrors {
+  project?: string;
+  type?: string;
+  description?: string;
+  hours?: string;
+}
+
+export interface EditingTaskState {
+  date: string;
+  index: number;
+}
