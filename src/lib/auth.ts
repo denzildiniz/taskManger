@@ -16,13 +16,13 @@ export const authOptions: NextAuthOptions = {
 
         // Dummy auth
         if (
-          credentials.email === "admin@test.com" &&
+          credentials.email === "john@doe.com" &&
           credentials.password === "123456"
         ) {
           return {
             id: "1",
             name: "John Doe",
-            email: "admin@test.com",
+            email: "john@doe.com",
           };
         }
 
