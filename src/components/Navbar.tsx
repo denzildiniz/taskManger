@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useSession, signOut } from "next-auth/react";
 import { ChevronDown } from "lucide-react";
+import Link from "next/link";
 
 export default function Navbar() {
   const { data: session } = useSession();
@@ -30,8 +31,10 @@ export default function Navbar() {
         {/* LEFT */}
         <div className="flex items-center gap-8">
 
-          <span className="text-2xl font-semibold leading-[150%] text-[var(--color-title)]">
-            ticktock
+          <span className="text-2xl font-semibold leading-[150%] text-[var(--color-title)] cursor-pointer">
+            <Link href="/">
+              ticktock
+            </Link>
           </span>
 
           <span className="text-sm font-medium leading-[150%] text-[var(--color-title)] hidden sm:block">
